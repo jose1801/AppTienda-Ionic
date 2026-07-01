@@ -1,0 +1,132 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/catalogo"></ion-back-button>
+    </ion-buttons>
+    
+    <ion-title>Facturación y Caja</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <ion-card>
+    <ion-card-content>
+      <ion-item lines="inset" style="--background: transparent; --color: #fff;">
+        <ion-input label="Buscar Cédula / RUC" style="color: #fff;" [(ngModel)]="cedulaBusqueda" type="text" placeholder="Ej: 2400112233"></ion-input>
+        <ion-button slot="end" size="small" color="primary" (click)="buscarClientePorCedula()">🔍 Verificar</ion-button>
+      </ion-item>
+
+      <div *ngIf="clienteEncontrado && !mostrarFormNuevoCliente" class="ion-padding-top ion-text-center">
+        <ion-text color="success"><p style="font-weight: bold; margin: 0;">✅ Cliente Seleccionado:</p></ion-text>
+        <h3 style="margin-top: 5px; color: #fff;">{{ carritoService.clienteSeleccionado?.cli_nombre }}</h3>
+      </div>
+
+      <div *ngIf="mostrarFormNuevoCliente" class="ion-padding-top">
+        <ion-text color="danger"><p style="font-weight: bold; font-size: 0.9rem;" class="ion-no-margin">⚠️ El cliente no está registrado. ¡Regístralo aquí!</p></ion-text>
+        <ion-item class="ion-margin-top" style="--background: transparent; --color: #fff;"><ion-input label="Nombre Completo" [(ngModel)]="nuevoCliNombre" placeholder="Nombres y Apellidos"></ion-input></ion-item>
+        <ion-item style="--background: transparent; --color: #fff;"><ion-input label="Cédula / RUC" [(ngModel)]="cedulaBusqueda" [readonly]="true"></ion-input></ion-item>
+        <ion-item style="--background: transparent; --color: #fff;"><ion-input label="Correo" [(ngModel)]="nuevoCliCorreo" type="email" placeholder="ejemplo@correo.com"></ion-input></ion-item>
+        <ion-button expand="block" size="small" color="secondary" (click)="registrarClienteExpress()" class="ion-margin-top">💾 Guardar y Asignar a Factura</ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list style="background: transparent;">
+    <ion-list-header style="background: transparent;">
+      <ion-label class="titulo-seccion">Productos Añadidos</ion-label>
+    </ion-list-header>
+    
+    <ion-item *ngFor="let item of itemsCarrito" style="--background: #1e1e1e; --border-color: #333; margin-bottom: 8px; border-radius: 8px;">
+      <ion-label>
+        <h2 style="color: #fff; font-weight: bold;">{{ item.pro_nombre }}</h2>
+        <p style="color: #aaa;">Precio Unitario: ${{ item.det_precio.toFixed(2) }}</p>
+        <p style="font-weight: bold; color: #2dd36f;">Subtotal: ${{ (item.det_cantidad * item.det_precio).toFixed(2) }}</p>
+      </ion-label>
+      
+      <div slot="end" class="capsula-contador">
+        <ion-button size="small" fill="solid" class="btn-restar" (click)="removerProducto(item.pro_id)">
+          <ion-icon name="remove-outline"></ion-icon>
+        </ion-button>
+        <span class="txt-cantidad">{{ item.det_cantidad }}</span>
+        <ion-button size="small" fill="solid" class="btn-anadir" (click)="incrementarProducto(item)">
+          <ion-icon name="add-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-item>
+
+    <ion-item *ngIf="itemsCarrito.length === 0" lines="none" class="ion-text-center" style="--background: transparent;">
+      <ion-label color="medium">El carrito está vacío. Regresa al catálogo para añadir ítems.</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-card>
+    <ion-card-header><ion-card-subtitle style="color: #2ea;">Datos Generados para la Factura</ion-card-subtitle></ion-card-header>
+    <ion-card-content>
+      <ion-item lines="none" style="--background: transparent; --color: #fff;"><ion-input label="Razón Social:" style="color: #fff;" [value]="carritoService.clienteSeleccionado?.cli_nombre || ''" [readonly]="true"></ion-input></ion-item>
+      <ion-item lines="none" style="--background: transparent; --color: #fff;"><ion-input label="Cédula/RUC:" style="color: #fff;" [value]="carritoService.clienteSeleccionado?.cli_cedula || ''" [readonly]="true"></ion-input></ion-item>
+      <ion-item lines="none" style="--background: transparent; --color: #fff;"><ion-input label="Correo Envío:" style="color: #fff;" [value]="carritoService.clienteSeleccionado?.cli_correo || ''" [readonly]="true"></ion-input></ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="ion-padding ion-text-right">
+    <h3 style="color: #fff;">Total a Pagar: <span style="color: #2dd36f; font-size: 1.5rem; font-weight: bold;">${{ total.toFixed(2) }}</span></h3>
+  </div>
+
+  <ion-button expand="block" color="primary" size="large" style="font-weight: bold;" (click)="abrirPasarelaPago()" [disabled]="itemsCarrito.length === 0">
+    💳 Proceder al Pago con Tarjeta
+  </ion-button>
+
+  <ion-modal [isOpen]="modalPagoAbierto" (didDismiss)="modalPagoAbierto = false">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="dark">
+          <ion-title>Pasarela de Pago Segura</ion-title>
+          <ion-buttons slot="end">
+            <ion-button [disabled]="procesandoPago" (click)="modalPagoAbierto = false">Cancelar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding ion-text-center" style="--background: #1a1a1a; color: #fff;">
+        <h2 style="font-weight: bold; margin-bottom: 5px; color: #fff;">Monto a Cobrar:</h2>
+        <h1 style="color: #2dd36f; font-weight: bold; font-size: 2.2rem; margin-top: 0;">${{ total.toFixed(2) }}</h1>
+
+        <div style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); width: 100%; height: 170px; border-radius: 12px; padding: 20px; color: white; text-align: left; box-shadow: 0 4px 15px rgba(0,0,0,0.4); margin-bottom: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <ion-icon name="card-outline" style="font-size: 2rem;"></ion-icon>
+            <span style="font-style: italic; font-weight: bold; font-size: 1.2rem;">VISA / MASTER</span>
+          </div>
+          <div style="font-size: 1.3rem; letter-spacing: 2px; font-family: monospace;">
+            {{ tarjetaNumero ? tarjetaNumero : 'XXXX XXXX XXXX XXXX' }}
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+            <div>
+              <p style="margin: 0; color: #ccc; font-size: 0.65rem;">TITULAR</p>
+              <span style="text-transform: uppercase;">{{ carritoService.clienteSeleccionado?.cli_nombre }}</span>
+            </div>
+            <div>
+              <p style="margin: 0; color: #ccc; font-size: 0.65rem;">EXPIRACIÓN</p>
+              <span>{{ tarjetaExpira ? tarjetaExpira : 'MM/AA' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!procesandoPago">
+          <ion-list lines="inset" style="border-radius: 8px; overflow: hidden; --background: #222;">
+            <ion-item style="--background: #222; --color: #fff;"><ion-input label="Número de Tarjeta" style="color: #fff;" [(ngModel)]="tarjetaNumero" type="tel" placeholder="4111 2222 3333 4444" maxlength="19"></ion-input></ion-item>
+            <ion-item style="--background: #222; --color: #fff;"><ion-input label="Fecha Expiración" style="color: #fff;" [(ngModel)]="tarjetaExpira" type="text" placeholder="MM/AA" maxlength="5"></ion-input></ion-item>
+            <ion-item style="--background: #222; --color: #fff;"><ion-input label="Código CVV" style="color: #fff;" [(ngModel)]="tarjetaCvv" type="password" placeholder="123" maxlength="3"></ion-input></ion-item>
+          </ion-list>
+          <ion-button expand="block" color="success" style="margin-top: 20px; font-weight: bold;" (click)="simularProcesamientoBancario()">🔒 Confirmar y Pagar</ion-button>
+        </div>
+
+        <div *ngIf="procesandoPago" class="ion-padding" style="margin-top: 40px;">
+          <ion-spinner name="crescent" color="primary" style="transform: scale(1.5);"></ion-spinner>
+          <h3 style="margin-top: 20px; font-weight: bold; color: #fff;">Conectando con el procesador...</h3>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

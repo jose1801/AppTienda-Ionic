@@ -1,0 +1,164 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Productos</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="nuevoProducto()" class="btn-nuevo">
+        <ion-icon slot="start" name="cube-outline"></ion-icon>
+        Nuevo Producto
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background-clean ion-padding">
+
+  <ion-grid fixed class="ion-no-padding">
+    <ion-row class="ion-justify-content-center">
+
+      <ion-col size="12" size-md="10" class="section-container">
+        <h2 class="main-title">Inventario de Productos</h2>
+
+        <ion-list class="transparent-list">
+          @for (prod of listaProductos; track prod.prod_id) {
+
+            <ion-item-sliding #slidingItem class="custom-sliding">
+
+              <ion-item class="producto-item">
+                <div slot="start" class="avatar-circle-img" style="width: 55px; height: 55px; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.05); flex-shrink: 0;">
+                  @if (prod.prod_imagen) {
+                    <img [src]="productoService.baseUrl + '/' + prod.prod_imagen" 
+                         onerror="this.src='https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=120'"
+                         alt="producto" class="prod-foto" style="object-fit: cover; width: 100%; height: 100%; display: block;" />
+                  } @else {
+                    <ion-icon name="cube-outline" style="font-size: 24px; color: #aaa;"></ion-icon>
+                  }
+                </div>
+                
+                <ion-label>
+                  <h3>{{ prod.prod_nombre }}</h3>
+                  
+                  <div class="info-grid">
+                    <p><ion-icon name="barcode-outline"></ion-icon> <strong>Código:</strong> {{ prod.prod_codigo }}</p>
+                    <p><ion-icon name="cash-outline"></ion-icon> <strong>Precio:</strong> ${{ prod.prod_precio | number:'1.2-2' }}</p>
+                    <p><ion-icon name="layers-outline"></ion-icon> <strong>Stock:</strong> <span [style.color]="prod.prod_stock <= 5 ? '#ff4961' : '#2dd36f'">{{ prod.prod_stock }} unids.</span></p>
+                    
+                    <p>
+                      <ion-icon name="toggle-outline"></ion-icon> <strong>Estado:</strong> 
+                      <span class="estado-badge" [class.activo]="prod.prod_activo == 1 || prod.prod_activo == '1'">
+                        {{ (prod.prod_activo == 1 || prod.prod_activo == '1') ? 'Activo' : 'Inactivo' }}
+                      </span>
+                    </p>
+                  </div>
+                </ion-label>
+              </ion-item>
+
+              <ion-item-options side="end">
+                <ion-item-option color="warning" class="option-btn" (click)="editarProducto(prod, slidingItem)">
+                  <ion-icon slot="top" name="create-outline"></ion-icon>
+                  <ion-label>Editar</ion-label>
+                </ion-item-option>
+
+                <ion-item-option color="danger" class="option-btn" (click)="eliminarProducto(prod, slidingItem)">
+                  <ion-icon slot="top" name="trash-outline"></ion-icon>
+                  <ion-label>Eliminar</ion-label>
+                </ion-item-option>
+              </ion-item-options>
+
+            </ion-item-sliding>
+
+          }
+        </ion-list>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+
+  <ion-modal [isOpen]="mostrarFormulario" (didDismiss)="mostrarFormulario = false" 
+             style="--width: 90%; --max-width: 450px; --height: 520px; --border-radius: 16px; --box-shadow: 0 28px 48px rgba(0,0,0,0.4);">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title class="form-title" style="font-size: 1.1rem; font-weight: bold; display: flex; align-items: center; gap: 8px;">
+            <ion-icon [name]="editando ? 'create-outline' : 'cube-outline'"></ion-icon>
+            {{ editando ? 'Editar producto' : 'Agregar producto' }}
+          </ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="mostrarFormulario = false" style="--color: #fff; font-weight: bold; font-size: 1.2rem;">×</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding" style="--background: #1e1e1e;">
+        <div class="formulario-card" style="margin: 0; background: transparent;">
+          
+          <div class="custom-input-box" style="margin-top: 5px;">
+            <ion-input label="Código de Barra / Único" labelPlacement="floating" [(ngModel)]="producto.prod_codigo" class="form-input"></ion-input>
+          </div>
+
+          <div class="custom-input-box">
+            <ion-input label="Nombre del Producto" labelPlacement="floating" [(ngModel)]="producto.prod_nombre" class="form-input"></ion-input>
+          </div>
+
+          <div class="custom-input-box">
+            <ion-input type="number" label="Precio de Venta" labelPlacement="floating" [(ngModel)]="producto.prod_precio" class="form-input"></ion-input>
+          </div>
+
+          <div class="custom-input-box">
+            <ion-input type="number" label="Stock Inicial" labelPlacement="floating" [(ngModel)]="producto.prod_stock" class="form-input"></ion-input>
+          </div>
+
+          <div class="custom-input-box multimedia-box" style="margin-bottom: 12px;">
+            <ion-button expand="block" color="medium" (click)="tomarFoto()" style="--border-radius: 8px; margin: 0;">
+              <ion-icon slot="start" name="image-outline"></ion-icon>
+              Seleccionar Imagen
+            </ion-button>
+          </div>
+
+          @if (previsualizacionImg) {
+            <div class="ion-text-center" style="border: 1px dashed #555; padding: 10px; border-radius: 8px; margin-bottom: 15px; background: rgba(255,255,255,0.05);">
+              <p style="font-size: 0.75rem; color: #aaa; margin: 0 0 8px 0; font-weight: 500;">Imagen del Artículo:</p>
+              <img [src]="previsualizacionImg" 
+                   onerror="this.src='https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=120'"
+                   style="max-height: 100px; max-width: 100%; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); object-fit: contain;" />
+            </div>
+          }
+
+          <div class="custom-input-box select-box">
+            <ion-select label="Estado del Producto" labelPlacement="floating" [(ngModel)]="producto.prod_activo" placeholder="Seleccione">
+              <ion-select-option [value]="1">Activo</ion-select-option>
+              <ion-select-option [value]="0">Inactivo</ion-select-option>
+            </ion-select>
+          </div>
+
+          <ion-row style="margin-top: 20px; margin-bottom: 10px;">
+            <ion-col size="6" style="padding-left: 0;">
+              <ion-button expand="block" color="danger" fill="outline" (click)="mostrarFormulario = false" style="--border-radius: 8px; margin: 0;">
+                Cancelar
+              </ion-button>
+            </ion-col>
+            <ion-col size="6" style="padding-right: 0;">
+              <ion-button expand="block" class="btn-guardar" (click)="guardarProducto()" style="margin: 0; height: 100%;">
+                Guardar
+                <ion-icon slot="end" name="checkmark-circle-outline"></ion-icon>
+              </ion-button>
+            </ion-col>
+          </ion-row>
+
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  @if (mensaje) {
+    <div class="status-message">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <p>{{ mensaje }}</p>
+    </div>
+  }
+
+</ion-content>

@@ -1,0 +1,65 @@
+<ion-content class="login-background ion-padding">
+  
+  <div class="estrellas"></div>
+  <div class="estrellas2"></div>
+  <div class="estrellas3"></div>
+
+  <div class="estrella-fugaz ef-1"></div>
+  <div class="estrella-fugaz ef-2"></div>
+  <div class="cohete">🚀</div>
+  <div class="asteroide ast-1">☄️</div>
+  <div class="asteroide ast-2">🪐</div>
+
+  <div class="login-container">
+    
+    <div class="brand-section">
+      <div class="logo-icon">
+        <ion-icon name="storefront-outline"></ion-icon>
+      </div>
+      <h2>Mi Tienda</h2>
+      <p>Gestión inteligente y segura</p>
+    </div>
+
+    <ion-card class="login-card">
+      <ion-card-content>
+        
+        <div class="input-group">
+          <ion-icon name="person-outline" class="input-icon"></ion-icon>
+          <ion-input 
+            label="Usuario" 
+            labelPlacement="floating" 
+            [(ngModel)]="usuario" 
+            placeholder="Introduce tu usuario"
+            class="custom-input">
+          </ion-input>
+        </div>
+
+        <div class="input-group">
+          <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+          <ion-input 
+            type="password" 
+            label="Contraseña" 
+            labelPlacement="floating" 
+            [(ngModel)]="password" 
+            placeholder="••••••"
+            class="custom-input">
+          </ion-input>
+        </div>
+
+        <ion-button expand="block" (click)="ingresar()" class="btn-login">
+          Ingresar
+          <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+        </ion-button>
+
+        @if (mensaje) {
+          <div class="error-toast">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <p>{{ mensaje }}</p>
+          </div>
+        }
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>

@@ -1,0 +1,10 @@
+/* 🎨 Estilo idéntico para el módulo de Historial usando los colores oficiales */
+.color-historial {
+  // Genera el fondo transparente usando el color primario de tu tema (Azul Ionic)
+  background: rgba(var(--ion-color-primary-rgb, 56, 128, 255), 0.1) !important;
+  
+  ion-icon {
+    // Pinta el ícono con el color primario sólido
+    color: var(--ion-color-primary, #3880ff) !important;
+  }
+}

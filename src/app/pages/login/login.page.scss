@@ -1,0 +1,161 @@
+// 🌌 Fondo Espacial Profundo
+.login-background {
+  --background: transparent;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #050608 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+// ==========================================
+// 🌟 FÍSICA DE LOS ELEMENTOS EN MOVIMIENTO
+// ==========================================
+
+// 🚀 Cohete cruzando en diagonal hacia arriba
+.cohete {
+  position: absolute;
+  font-size: 2.5rem;
+  bottom: -50px;
+  left: -50px;
+  transform: rotate(45deg);
+  animation: viajeCohete 18s linear infinite;
+  z-index: 1;
+}
+
+// 🧑‍🚀 Astronauta flotando y saludando
+.astronauta {
+  position: absolute;
+  font-size: 3.5rem;
+  top: 15%;
+  right: 10%;
+  animation: flotarAstronauta 6s ease-in-out infinite, saludarAstronauta 2s ease-in-out infinite alternative;
+  z-index: 1;
+  transform-origin: bottom center;
+}
+
+// ☄️ Asteroides flotando lentamente
+.asteroide {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.6;
+  
+  &.ast-1 {
+    font-size: 2.2rem;
+    top: 60%;
+    right: -60px;
+    animation: orbitaAsteroide 25s linear infinite;
+  }
+  &.ast-2 {
+    font-size: 3rem;
+    top: 10%;
+    left: 5%;
+    opacity: 0.3;
+    animation: rotarPlaneta 40s linear infinite;
+  }
+}
+
+// 🌠 Estrellas Fugaces que cruzan rápido de arriba a la izquierda hacia abajo a la derecha
+.estrella-fugaz {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(-45deg, #fff, rgba(0, 0, 0, 0));
+  border-radius: 999px;
+  filter: drop-shadow(0 0 6px #fff);
+  z-index: 1;
+  opacity: 0;
+
+  &.ef-1 {
+    top: 5%; left: 30%;
+    animation: destelloFugaz 8s ease-in-out infinite;
+  }
+  &.ef-2 {
+    top: 25%; left: 60%;
+    animation: destelloFugaz 12s ease-in-out infinite 3s; // retraso inicial
+  }
+}
+
+// ==========================================
+// 🎥 ANIMACIONES (@keyframes)
+// ==========================================
+
+@keyframes viajeCohete {
+  0% { bottom: -60px; left: -60px; }
+  100% { bottom: 105%; left: 105%; }
+}
+
+@keyframes flotarAstronauta {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+@keyframes saludarAstronauta {
+  0% { transform: scale(1) rotate(-5deg); }
+  100% { transform: scale(1.05) rotate(5deg); } // Simula un pequeño vaivén de saludo
+}
+
+@keyframes orbitaAsteroide {
+  0% { transform: translateX(0) rotate(0deg); }
+  100% { transform: translateX(-120vw) rotate(-360deg); }
+}
+
+@keyframes rotarPlaneta {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes destelloFugaz {
+  0% { transform: translate(0, 0) rotate(-45deg) scale(0); opacity: 0; }
+  10% { opacity: 1; }
+  20% { transform: translate(-300px, 300px) rotate(-45deg) scale(1); opacity: 0; }
+  100% { transform: translate(-300px, 300px) rotate(-45deg) scale(0); opacity: 0; }
+}
+
+// ==========================================
+// 🌌 SISTEMA BASE DE ESTRELLAS CLÁSICAS
+// ==========================================
+.estrellas {
+  width: 1px; height: 1px; background: transparent;
+  box-shadow: 400px 200px #fff, 800px 400px #fff, 1200px 600px #fff, 200px 800px #fff, 1500px 300px #fff, 600px 1000px #fff, 100px 300px #fff, 900px 100px #fff;
+  animation: animarEstrellas 40s linear infinite;
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0;
+  &:after { content: " "; position: absolute; top: 2000px; width: 1px; height: 1px; background: transparent; box-shadow: 400px 200px #fff, 800px 400px #fff, 1200px 600px #fff, 200px 800px #fff, 1500px 300px #fff, 600px 1000px #fff, 100px 300px #fff, 900px 100px #fff; }
+}
+.estrellas2 {
+  width: 2px; height: 2px; background: transparent;
+  box-shadow: 200px 100px rgba(56, 128, 255, 0.8), 700px 600px #fff, 1100px 200px rgba(46, 238, 170, 0.8), 400px 900px #fff, 1300px 800px #fff;
+  animation: animarEstrellas 70s linear infinite;
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0;
+  &:after { content: " "; position: absolute; top: 2000px; width: 2px; height: 2px; background: transparent; box-shadow: 200px 100px rgba(56, 128, 255, 0.8), 700px 600px #fff, 1100px 200px rgba(46, 238, 170, 0.8), 400px 900px #fff, 1300px 800px #fff; }
+}
+.estrellas3 {
+  width: 3px; height: 3px; background: transparent;
+  box-shadow: 500px 400px #fff, 1000px 800px rgba(56, 128, 255, 0.5), 1500px 100px #fff, 300px 200px rgba(46, 238, 170, 0.5);
+  animation: animarEstrellas 100s linear infinite;
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0;
+  &:after { content: " "; position: absolute; top: 2000px; width: 3px; height: 3px; background: transparent; box-shadow: 500px 400px #fff, 1000px 800px rgba(56, 128, 255, 0.5), 1500px 100px #fff, 300px 200px rgba(46, 238, 170, 0.5); }
+}
+
+@keyframes animarEstrellas {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-2000px); }
+}
+
+// Tarjeta y Contenedores (Frente)
+.login-container {
+  max-width: 400px;
+  width: 100%;
+  margin: auto;
+  position: relative;
+  z-index: 10;
+}
+
+.login-card {
+  margin: 0;
+  border-radius: 24px;
+  background: rgba(18, 18, 24, 0.55) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  padding: 10px 5px;
+}

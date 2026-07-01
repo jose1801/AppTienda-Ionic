@@ -1,0 +1,95 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Panel de Control</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()" title="Cerrar Sesión" style="--color: #ff4961; font-weight: bold;">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="dashboard-background ion-padding">
+
+  <ion-card class="user-card">
+    <ion-item lines="none" class="user-item">
+      <ion-avatar slot="start">
+        <div class="avatar-letter">{{ (usuario || 'A').charAt(0).toUpperCase() }}</div>
+      </ion-avatar>
+      <ion-label>
+        <p>Bienvenido de vuelta,</p>
+        <h2>{{ usuario || 'Admin' }}</h2>
+      </ion-label>
+    </ion-item>
+  </ion-card>
+
+  <h3 class="section-subtitle">Módulos del Sistema</h3>
+
+  <ion-grid fixed class="ion-no-padding">
+    <ion-row>
+      
+      <ion-col size="6" size-md="3">
+        <ion-card class="menu-card" (click)="irClientes()" button="true">
+          <ion-card-content class="menu-card-content">
+            <div class="icon-box color-clientes">
+              <ion-icon name="people-outline"></ion-icon>
+            </div>
+            <h3 class="card-title">Clientes</h3>
+            <p class="card-desc">Administrar registros</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6" size-md="3">
+        <ion-card class="menu-card" (click)="irProductos()" button="true">
+          <ion-card-content class="menu-card-content">
+            <div class="icon-box color-productos">
+              <ion-icon name="cube-outline"></ion-icon>
+            </div>
+            <h3 class="card-title">Productos</h3>
+            <p class="card-desc">Administrar inventario</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6" size-md="3">
+        <ion-card class="menu-card" (click)="irCatalogo()" button="true">
+          <ion-card-content class="menu-card-content">
+            <div class="icon-box color-catalogo" style="background: rgba(255, 196, 9, 0.1); color: #ffc409;">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+            <h3 class="card-title">Catálogo</h3>
+            <p class="card-desc">Ver productos activos</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6" size-md="3">
+        <ion-card class="menu-card" (click)="irCarrito()" button="true">
+          <ion-card-content class="menu-card-content">
+            <div class="icon-box color-carrito" style="background: rgba(234, 61, 47, 0.1); color: #ea3d2f;">
+              <ion-icon name="cart-outline"></ion-icon>
+            </div>
+            <h3 class="card-title">Mi Carrito</h3>
+            <p class="card-desc">Procesar pedido</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6" size-md="3">
+        <ion-card class="menu-card" (click)="irHistorial()" button="true">
+          <ion-card-content class="menu-card-content">
+            <div class="icon-box color-historial" style="background: rgba(162, 93, 220, 0.1); color: #a25ddc;">
+              <ion-icon name="receipt-outline"></ion-icon>
+            </div>
+            <h3 class="card-title">Historial</h3>
+            <p class="card-desc">Pedidos realizados</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

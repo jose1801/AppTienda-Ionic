@@ -1,0 +1,59 @@
+/* 🌟 FONDO GLOBAL DE LA PÁGINA */
+ion-content {
+  --background: #121212; /* Mismo fondo oscuro del catálogo */
+}
+
+/* 🎴 ESTILO PARA LAS TARJETAS (Cards) */
+ion-card {
+  background: #1e1e1e !important;  /* Gris oscuro */
+  border: 1px solid #2ea;          /* Borde brillante sutil como el catálogo */
+  border-radius: 12px;
+  margin: 10px 0;
+}
+
+/* 📝 ESTILOS DE TEXTOS GENERALES */
+.titulo-seccion {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+h3 {
+  color: #ffffff;
+}
+
+/* 🛒 CONTROLES DE CANTIDAD ENCAPSULADOS */
+.capsula-contador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #121212;
+  padding: 4px 8px;
+  border-radius: 20px;
+  border: 1px solid #444;
+}
+
+.btn-restar, .btn-anadir {
+  --background: #222;
+  --box-shadow: none;
+  height: 28px;
+  width: 28px;
+  --padding-start: 0;
+  --padding-end: 0;
+  margin: 0;
+}
+
+.btn-restar {
+  --color: #ff4961;
+}
+
+.btn-anadir {
+  --color: #2dd36f;
+}
+
+.txt-cantidad {
+  font-weight: bold;
+  font-size: 1.1rem;
+  min-width: 20px;
+  text-align: center;
+  color: #ffffff;
+}

@@ -1,0 +1,137 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Clientes</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="nuevoCliente()" class="btn-nuevo">
+        <ion-icon slot="start" name="person-add-outline"></ion-icon>
+        Nuevo Cliente
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="background-clean ion-padding">
+
+  <ion-grid fixed class="ion-no-padding">
+    <ion-row class="ion-justify-content-center">
+
+      <ion-col size="12" size-md="7" class="section-container">
+        <h2 class="main-title">Lista de clientes</h2>
+
+        <ion-list class="transparent-list">
+          @for (cli of listaClientes; track cli.cli_id) {
+
+            <ion-item-sliding #slidingItem class="custom-sliding">
+
+              <ion-item class="cliente-item">
+                <div class="avatar-circle" slot="start">
+                  {{ cli.cli_nombre?.charAt(0) || 'C' }}
+                </div>
+                
+                <ion-label>
+                  <h3>{{ cli.cli_nombre }}</h3>
+                  
+                  <div class="info-grid">
+                    <p><ion-icon name="card-outline"></ion-icon> <strong>Cédula:</strong> {{ cli.cli_identificacion }}</p>
+                    <p><ion-icon name="call-outline"></ion-icon> <strong>Teléfono:</strong> {{ cli.cli_telefono || 'N/A' }}</p>
+                    <p class="text-truncate"><ion-icon name="mail-outline"></ion-icon> <strong>Correo:</strong> {{ cli.cli_correo || 'N/A' }}</p>
+                  </div>
+
+                  <ion-chip color="secondary" class="ciudad-chip">
+                    <ion-icon name="location-outline"></ion-icon>
+                    <ion-label>{{ cli.cli_ciudad || 'Salinas' }}</ion-label>
+                  </ion-chip>
+                </ion-label>
+              </ion-item>
+
+              <ion-item-options side="end">
+                
+                <ion-item-option color="warning" class="option-btn" (click)="editarCliente(cli, slidingItem)">
+                  <ion-icon slot="top" name="create-outline"></ion-icon>
+                  <ion-label>Editar</ion-label>
+                </ion-item-option>
+
+                <ion-item-option color="danger" class="option-btn" (click)="eliminarCliente(cli, slidingItem)">
+                  <ion-icon slot="top" name="trash-outline"></ion-icon>
+                  <ion-label>Eliminar</ion-label>
+                </ion-item-option>
+
+              </ion-item-options>
+
+            </ion-item-sliding>
+
+          }
+        </ion-list>
+      </ion-col>
+
+      @if (mostrarFormulario) {
+        <ion-col size="12" size-md="5" class="animated-form">
+          <ion-card class="formulario-card">
+            <ion-card-header>
+              <ion-card-title class="form-title">
+                <ion-icon [name]="editando ? 'create-outline' : 'person-add-outline'"></ion-icon>
+                {{ editando ? 'Editar cliente' : 'Agregar cliente' }}
+              </ion-card-title>
+            </ion-card-header>
+
+            <ion-card-content class="ion-no-padding-top">
+              
+              <div class="custom-input-box">
+                <ion-input label="Identificación" labelPlacement="floating" [(ngModel)]="cliente.cli_identificacion" class="form-input"></ion-input>
+              </div>
+
+              <div class="custom-input-box">
+                <ion-input label="Nombre" labelPlacement="floating" [(ngModel)]="cliente.cli_nombre" class="form-input"></ion-input>
+              </div>
+
+              <div class="custom-input-box">
+                <ion-input label="Teléfono" labelPlacement="floating" [(ngModel)]="cliente.cli_telefono" class="form-input"></ion-input>
+              </div>
+
+              <div class="custom-input-box">
+                <ion-input label="Correo" labelPlacement="floating" [(ngModel)]="cliente.cli_correo" class="form-input"></ion-input>
+              </div>
+
+              <div class="custom-input-box">
+                <ion-input label="Dirección" labelPlacement="floating" [(ngModel)]="cliente.cli_direccion" class="form-input"></ion-input>
+              </div>
+
+              <ion-row>
+                <ion-col size="6" class="ion-no-padding-start">
+                  <div class="custom-input-box">
+                    <ion-input label="País" labelPlacement="floating" [(ngModel)]="cliente.cli_pais" class="form-input"></ion-input>
+                  </div>
+                </ion-col>
+                <ion-col size="6" class="ion-no-padding-end">
+                  <div class="custom-input-box">
+                    <ion-input label="Ciudad" labelPlacement="floating" [(ngModel)]="cliente.cli_ciudad" class="form-input"></ion-input>
+                  </div>
+                </ion-col>
+              </ion-row>
+
+              <ion-button expand="block" class="btn-guardar" (click)="guardarCliente()">
+                {{ editando ? 'Actualizar Cliente' : 'Guardar Cliente' }}
+                <ion-icon slot="end" name="checkmark-circle-outline"></ion-icon>
+              </ion-button>
+
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      }
+
+    </ion-row>
+  </ion-grid>
+
+  @if (mensaje) {
+    <div class="status-message">
+      <ion-icon name="information-circle-outline"></ion-icon>
+      <p>{{ mensaje }}</p>
+    </div>
+  }
+
+</ion-content>

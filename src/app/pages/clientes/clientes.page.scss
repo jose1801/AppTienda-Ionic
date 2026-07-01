@@ -1,0 +1,191 @@
+.background-clean {
+  --background: linear-gradient(135deg, #121212 0%, #1a1a1c 100%);
+}
+
+.main-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 10px 0 20px 10px;
+  letter-spacing: 0.3px;
+}
+
+.section-container {
+  padding: 5px;
+}
+
+// Lista transparente y espaciada
+.transparent-list {
+  background: transparent !important;
+  padding: 0;
+}
+
+// Tarjeta deslizante adaptada
+.custom-sliding {
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: transparent;
+}
+
+.cliente-item {
+  --background: #1e1e1e;
+  --border-radius: 14px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --inner-padding-end: 0;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+  .avatar-circle {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--ion-color-primary) 0%, #4c8dff 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 8px rgba(56, 128, 255, 0.2);
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+
+  .info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+
+    p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #b3b3b3;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      ion-icon {
+        color: #8e8e93;
+        font-size: 1rem;
+      }
+    }
+    
+    .text-truncate {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 90%;
+    }
+  }
+
+  .ciudad-chip {
+    margin: 0;
+    height: 24px;
+    font-size: 0.75rem;
+    --background: rgba(56, 128, 255, 0.12);
+    --color: #5294ff;
+  }
+}
+
+// Botones de las acciones al deslizar
+.option-btn {
+  font-weight: 600;
+  --border-radius: 0;
+  ion-icon {
+    font-size: 1.4rem;
+  }
+}
+
+// Diseño del Formulario Flotante Lateral/Inferior
+.formulario-card {
+  margin: 10px;
+  border-radius: 20px;
+  background: rgba(30, 30, 32, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+
+  .form-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    ion-icon {
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+// Cajas de entrada personalizadas
+.custom-input-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  &:focus-within {
+    border-color: var(--ion-color-primary);
+    background: rgba(56, 128, 255, 0.03);
+  }
+
+  .form-input {
+    --color: #ffffff;
+    font-size: 0.95rem;
+  }
+}
+
+.btn-guardar {
+  --border-radius: 12px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+// Toast de notificación integrado
+.status-message {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 10px 20px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 999;
+  
+  p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #ffffff;
+  }
+  ion-icon {
+    color: var(--ion-color-primary);
+    font-size: 1.2rem;
+  }
+}
+
+// Animación de entrada suave para el formulario
+.animated-form {
+  animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}

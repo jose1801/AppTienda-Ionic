@@ -30,9 +30,15 @@
           <h3 style="color: #fff; font-weight: 500; margin-top: 4px;">👤 {{ pedido.cli_nombre }}</h3>
           <p style="color: #aaa; font-size: 0.8rem;">📅 {{ pedido.ped_fecha | date:'dd/MM/yyyy' }}</p>
         </ion-label>
-        <ion-note slot="end" color="success" style="font-size: 1.1rem; font-weight: bold;">
-          ${{ pedido.total_pedido | number:'1.2-2' }}
-        </ion-note>
+        
+        <ion-buttons slot="end">
+          <ion-button color="danger" fill="clear" (click)="descargarPDF(pedido); $event.stopPropagation();" style="margin-right: 5px;">
+            <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+          </ion-button>
+          <ion-note color="success" style="font-size: 1.1rem; font-weight: bold;">
+            ${{ pedido.total_pedido | number:'1.2-2' }}
+          </ion-note>
+        </ion-buttons>
       </ion-item>
 
       <div class="ion-padding" slot="content" style="background-color: #1e1e1e; color: #fff; border-top: 1px solid #333;">
